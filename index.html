@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Function Artillery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>Function Artillery</h1>
+  <div class="head-actions">
+    <select id="levelSelect" aria-label="Choose level"></select>
+    <button id="guideBtn" class="ghost">Guide</button>
+  </div>
+</header>
+
+<main>
+  <div class="stage"><canvas id="game"></canvas></div>
+
+  <aside>
+    <section>
+      <h2 id="levelName"></h2>
+      <p id="levelHint"></p>
+    </section>
+
+    <section>
+      <label for="fn">Your shot path</label>
+      <div class="fn-row">
+        <span class="yeq">y =</span>
+        <input id="fn" autocomplete="off" spellcheck="false" value="0.3*x" placeholder="e.g. 0.3*x">
+      </div>
+      <p id="info" class="info"></p>
+      <button id="fire" class="primary">Fire</button>
+    </section>
+
+    <section class="stats">
+      <div><b id="shots">0</b> shots</div>
+      <div><b id="alive">0</b> bots left</div>
+    </section>
+
+    <section>
+      <ul id="log"></ul>
+    </section>
+  </aside>
+</main>
+
+<div id="winBox" class="win" hidden>
+  <div>
+    <h2 id="winTitle"></h2>
+    <p id="winText"></p>
+    <button id="nextBtn" class="primary">Next level</button>
+    <button id="retryBtn" class="ghost">Replay</button>
+  </div>
+</div>
+
+<dialog id="guide"><div id="guideBody"></div><button id="guideClose" class="primary">Got it</button></dialog>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
