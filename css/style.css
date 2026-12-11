@@ -38,3 +38,13 @@ dialog code{color:var(--amber)}
 .chip{background:var(--ink);color:var(--mint);border:1px solid #2c4a59;margin:.15rem .2rem .15rem 0;padding:.25rem .5rem;font-weight:400}
 @media(max-width:860px){main{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+.math{min-height:3.6rem;margin-top:.7rem;padding:.6rem .8rem;background:var(--ink);border:1px dashed #2c4a59;border-radius:4px;overflow-x:auto;font-size:1.3rem;display:flex;align-items:center}
+.math.empty{color:var(--dim);font-size:.85rem}
+.math .katex{color:var(--chalk)}
+dialog{overflow:auto}
+details{border-top:1px solid #2c4a59;padding:.5rem 0}
+summary{cursor:pointer;font-weight:700;padding:.3rem 0}
+table{border-collapse:collapse;margin:.5rem 0;font-family:'IBM Plex Mono',monospace;font-size:.85rem}
+th,td{border:1px solid #2c4a59;padding:.2rem .6rem;text-align:center}
+th{color:var(--amber)}
+.chip-demo{color:var(--mint)}

@@ -7,6 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -33,6 +35,7 @@
         <span class="yeq">y =</span>
         <input id="fn" autocomplete="off" spellcheck="false" value="0.3*x" placeholder="e.g. 0.3*x">
       </div>
+      <div id="math" class="math empty" aria-live="polite"></div>
       <p id="info" class="info"></p>
       <button id="fire" class="primary">Fire</button>
     </section>

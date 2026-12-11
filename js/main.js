@@ -28,15 +28,28 @@ function updateHud(){
   fireBtn.disabled = st.turn !== 'player' || !st.fn;
 }
 
+function showMath(tex){
+  const el = $('math');
+  if(!tex){ el.className = 'math empty'; el.textContent = 'Your equation will appear here in maths notation.'; return; }
+  el.className = 'math';
+  if(window.katex) katex.render('y = ' + tex, el, {throwOnError:false});
+  else el.textContent = 'y = ' + input.value;
+}
+
 function updatePreview(){
+  st.fn = null; st.preview = null; info.className = 'info err';
+  let fn = null;
   try {
-    st.fn = compile(input.value);
-    st.preview = simulate(st.fn, st.level, st.bots);
+    fn = compile(input.value); showMath(fn.tex);
+    const v = fn(0);
+    if(!Number.isFinite(v)) throw new Error('The path is undefined at x = 0, so it cannot start at the cannon.');
+    if(Math.abs(v) > 0.05) throw new Error(`The shot must start at the cannon, so the path must give 0 when x = 0. Yours gives ${v.toFixed(2)}. Remove any number added on the end, or see the Guide.`);
+    st.fn = fn; st.preview = simulate(fn, st.level, st.bots);
     const h = st.preview.hit; info.className = 'info';
     info.textContent = !h ? 'This shot leaves the map without hitting anything.'
       : h.type === 'bot' ? `On target: hits Bot ${h.bot.id}.`
       : `Stops at the ${h.type} near (${h.x.toFixed(1)}, ${h.y.toFixed(1)}).`;
-  } catch(e){ st.fn = null; st.preview = null; info.className = 'info err'; info.textContent = e.message; }
+  } catch(e){ if(!fn) showMath(null); info.textContent = e.message; }
   updateHud();
 }
 
