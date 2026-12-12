@@ -9,7 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" crossorigin="anonymous">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%AF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 <header>
@@ -21,12 +22,13 @@
 </header>
 
 <main>
-  <div class="stage"><canvas id="game"></canvas></div>
+  <div><div class="stage"><canvas id="game"></canvas></div><p id="cursor" class="cursor">Hover the map to read positions measured from your cannon.</p></div>
 
   <aside>
     <section>
       <h2 id="levelName"></h2>
       <p id="levelHint"></p>
+      <ul id="targets" class="targets"></ul>
     </section>
 
     <section>
@@ -35,14 +37,19 @@
         <span class="yeq">y =</span>
         <input id="fn" autocomplete="off" spellcheck="false" value="0.3*x" placeholder="e.g. 0.3*x">
       </div>
+      <div id="keys" class="keys" aria-label="Insert symbols"></div>
       <div id="math" class="math empty" aria-live="polite"></div>
       <p id="info" class="info"></p>
       <button id="fire" class="primary">Fire</button>
+      <button id="starter" class="ghost wide" type="button">Give me a starting point</button>
+      <p id="recentLabel" class="info" hidden>Recent (or press ↑ in the box):</p>
+      <div id="recent" class="recent"></div>
     </section>
 
     <section class="stats">
       <div><b id="shots">0</b> shots</div>
       <div><b id="alive">0</b> bots left</div>
+      <div>best <b id="best">–</b></div>
     </section>
 
     <section>
@@ -62,6 +69,6 @@
 
 <dialog id="guide"><div id="guideBody"></div><button id="guideClose" class="primary">Got it</button></dialog>
 
-<script type="module" src="js/main.js"></script>
+<script type="module" src="js/main.js?v=4"></script>
 </body>
 </html>
