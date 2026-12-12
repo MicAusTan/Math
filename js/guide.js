@@ -6,13 +6,26 @@ export const GUIDE_HTML = `
 <h2>Guide</h2>
 <p>Click any <span class="chip-demo">green example</span> to try it. The dashed line shows where it goes. You don't need to read everything at once.</p>
 
+${sec('Start here: your first shot', `
+<p>A <b>function</b> is a machine. You put in how far the shot has travelled (<code>x</code>) and it tells you how high the shot is (<code>y</code>). The path is all those answers joined up. For <code>0.5*x</code>, the answer is always half the distance:</p>
+${tbl(['x (across)', '0', '2', '4', '10'], ['y (up)', '0', '1', '2', '5'])}
+<p><b>Step 1. Find the bot.</b> The panel on the right lists each bot as "across" and "up" from your cannon, like "27 across, 6 up". Hovering the map shows the same kind of numbers for any spot.</p>
+<p><b>Step 2. Draw a line to it.</b> Slope is up ÷ across, so 6 ÷ 27 ≈ 0.22. Type <code>0.22*x</code> in level 1. ${chip('0.22*x')}</p>
+<p><b>Step 3. Something in the way? Use the bow trick.</b> <code>x*(27-x)</code> equals 0 at x = 0 and also at x = 27. It starts at your cannon and lands at 27 across, whatever you multiply it by. Multiply by a small number <code>a</code> to choose how high it arcs: bigger is higher, negative bows downward. In level 2 the bot is 27 across and level with you:</p>
+<p>${chip('0.08*x*(27-x)')}</p>
+<p>If the bot is also up or down by Y, add the line from step 2. The pattern is <code>(Y/X)*x + a*x*(X-x)</code>, where X is the "across" number and Y the "up" number. Level 1 with a bow:</p>
+<p>${chip('0.22*x+0.05*x*(27-x)')}</p>
+<p>Then you only tune one number, <code>a</code>. The arc peaks about <code>a * (X/2)²</code> above the line.</p>
+<p><b>Step 4. Read the preview.</b> The X shows where the shot stops. Change one number at a time and watch how the dashed line moves. That is the fastest way to learn what each part does.</p>
+<p><b>No floor levels (6 to 9).</b> Nothing stops you diving. Negative numbers send the shot down.</p>`, true)}
+
 ${sec('The one rule: start at the cannon', `
 <p>Your equation is the path of your shot, <code>y = f(x)</code>. <code>x</code> is how far right of the cannon you are, and <code>y</code> is how far above it.</p>
 <p>The shot has to leave the cannon, so at <code>x = 0</code> your answer must be <code>0</code>. That means you can't just add a number on the end to lift the whole path up or down. <code>0.5*x + 3</code> gives 3 at x = 0, so the game refuses it.</p>
 <p>You can still shape the path freely. Shapes just have to be built so they pass through the start. This guide shows how.</p>
 <p>${chip('0.5*x')}${chip('-0.2*x')}</p>
 <p>The shapes you type are shown in normal maths notation under the input box, so you can check it reads the way you meant.</p>
-<p>Typing shortcuts: <code>*</code> multiplies, <code>/</code> divides, <code>^</code> is a power, <code>2x</code> means <code>2*x</code>, and <code>pi</code> is π.</p>`, true)}
+<p>Typing shortcuts: <code>*</code> multiplies, <code>/</code> divides, <code>^</code> is a power, <code>2x</code> means <code>2*x</code>, and <code>pi</code> is π.</p>`)}
 
 ${sec('Lines and curves', `
 <p><b>Lines:</b> <code>m*x</code>. A bigger <code>m</code> is steeper, and a negative <code>m</code> points downward.</p>
@@ -58,6 +71,13 @@ ${sec('Combining shapes', `
 <p>${chip('2*sin(0.5*x)-5*exp(-2*abs(x-12))')}${chip('0.5*x-6*exp(-abs(x-10))')}</p>
 <p>Read the second one as: a straight line, with a sharp downward spike of depth 6 at x = 10. Swap the minus for a plus to spike upward. The spike's own value at x = 0 is nearly 0, so the cannon rule still holds.</p>
 <p>Build in pieces: get the base shape working, check the preview, then add one extra layer at a time.</p>`)}
+
+${sec('Handy tools', `
+<p><b>Hover the map:</b> a mint dot shows where your current path is at that spot, and the readout under the map gives its height. Use it to read off numbers.</p>
+<p><b>Starting point button:</b> fills in a line to the first bot plus a bow, ready to tweak.</p>
+<p><b>Symbol buttons:</b> tap them to type <code>^</code>, <code>abs(</code>, <code>sin(</code> and so on, which is handy on a phone.</p>
+<p><b>Recent shots:</b> press ↑ or ↓ in the box to bring back earlier equations. The last few also appear as buttons.</p>
+<p><b>Progress:</b> your fewest shots per level are saved in this browser, and cleared levels get a ✓. Try to beat your best.</p>`)}
 
 ${sec('Everything you can type', `
 <p><code>+ - * / ^</code>, parentheses, <code>x</code>, <code>pi</code>, <code>e</code>, and <code>sin cos tan asin acos atan sinh cosh tanh sqrt abs ln log exp floor ceil sign</code>.</p>`)}

@@ -48,3 +48,11 @@ table{border-collapse:collapse;margin:.5rem 0;font-family:'IBM Plex Mono',monosp
 th,td{border:1px solid #2c4a59;padding:.2rem .6rem;text-align:center}
 th{color:var(--amber)}
 .chip-demo{color:var(--mint)}
+.cursor{font-family:'IBM Plex Mono',monospace;font-size:.85rem;margin:.5rem 0 0}
+.targets{list-style:none;padding:0;margin:.6rem 0 0;font-family:'IBM Plex Mono',monospace;font-size:.85rem;color:var(--mint)}
+.keys{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.6rem}
+.key{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:.85rem;padding:.2rem .5rem;background:var(--ink);color:var(--chalk);border:1px solid #2c4a59}
+.wide{width:100%;margin-top:.5rem}
+.recent{display:flex;flex-wrap:wrap}
+.recent .chip{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stats{gap:.5rem}
