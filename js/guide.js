@@ -61,16 +61,37 @@ ${tbl(['x', '2', '4', '6', '8', '10'], ['(x−4)(x−8)', '12', '0', '−4', '0'
 <p>A second kind of gap: <code>tan(x)</code> shoots up to infinity and returns from below. The path flies off the top of the screen and lands back from the bottom. ${chip('tan(0.2*x)')}</p>`)}
 
 ${sec('Combining shapes', `
-<p>Real shots mix ideas. There are three ways to mix them.</p>
-<p><b>1. Add layers.</b> A rising line plus a wiggle gives a path that climbs while it oscillates. Both parts are 0 at the start, so the sum is too.</p>
+<p>Real shots mix ideas. Build them in <b>layers</b>: start with a base path, then add one extra piece for each thing you want to happen. Every layer must be about 0 at x = 0, so the cannon rule keeps holding.</p>
+
+<p><b>1. Add layers.</b> A rising line plus a wiggle gives a path that climbs while it oscillates.</p>
 <p>${chip('0.3*x+sin(x)')}${chip('0.5*x+2*sin(x)')}</p>
-<p><b>2. Multiply to scale a shape.</b> Multiplying a wave by <code>x</code> makes the waves grow as you travel.</p>
+
+<p><b>2. Multiply to scale.</b> Multiplying a wave by <code>x</code> makes the waves grow as you travel.</p>
 <p>${chip('0.1*x*sin(x)')}</p>
-<p><b>3. Add a local spike.</b> <code>exp(-abs(x-h))</code> is a thin spike that equals 1 at x = h and is about 0 everywhere else. Make the spike narrower with a bigger number: <code>exp(-2*abs(x-h))</code>. Multiply it by a negative number to point it downward, and add it to any path. Everything else stays untouched, so the path does its thing, drops sharply at x = h, then carries on as normal.</p>
-<p>A wave with a sharp dive at x = 12: <code>2*sin(0.5*x) - 5*exp(-2*abs(x-12))</code></p>
-<p>${chip('2*sin(0.5*x)-5*exp(-2*abs(x-12))')}${chip('0.5*x-6*exp(-abs(x-10))')}</p>
-<p>Read the second one as: a straight line, with a sharp downward spike of depth 6 at x = 10. Swap the minus for a plus to spike upward. The spike's own value at x = 0 is nearly 0, so the cannon rule still holds.</p>
-<p>Build in pieces: get the base shape working, check the preview, then add one extra layer at a time.</p>`)}
+
+<p><b>3. A dip (or bump) at a chosen distance.</b> The tool is <code>exp(-((x-h)/w)^2)</code>. It is a smooth hill that equals 1 at x = h and is about 0 far away. <code>h</code> is where it happens and <code>w</code> is how wide. For h = 10 and w = 2:</p>
+${tbl(['x', '6', '8', '10', '12', '14'], ['((x−10)/2)²', '4', '1', '0', '1', '4'], ['hill', '0.02', '0.37', '1', '0.37', '0.02'])}
+<p>Multiply the hill by a negative number to make a dip, or a positive one for a bump, then add it to your base path. A straight line that dips by 5 around x = 10:</p>
+<p><code>0.4*x - 5*exp(-((x-10)/2)^2)</code></p>
+<p>${chip('0.4*x-5*exp(-((x-10)/2)^2)')}${chip('0.4*x-5*exp(-((x-10)/1)^2)')}</p>
+<p>The first number (5) is the depth, <code>10</code> is the distance, and the <code>2</code> is the width. A smaller width makes a narrower dip. For a sharp V-shaped dip instead of a smooth one, use <code>exp(-abs(x-h))</code> (add a bigger number in front of <code>abs</code> to narrow it): ${chip('0.4*x-5*exp(-abs(x-10))')} Keep h at least about 3 times w away from the cannon, otherwise the dip reaches back to x = 0 and the game rejects the path.</p>
+
+<p><b>4. Switch something on at a distance.</b> <code>floor(x/24)</code> is 0 until x reaches 24, then 1. So <code>4*floor(x/24)</code> is a flat 0 and then a step up of 4 at x = 24. To keep a wiggle to one region, multiply it by a hill (a "window"). This one only wiggles near x = 15:</p>
+<p>${chip('0.3*x+4*floor(x/24)')}${chip('3*sin(2*x)*exp(-((x-15)/4)^2)')}</p>
+
+<p><b>5. A big one, layer by layer.</b> Plan the shot as a story along x, then add one layer for each event:</p>
+${tbl(['Layer', 'What it does', 'Where'],
+  ['<code>0.3*x</code>', 'gentle climb', 'everywhere'],
+  ['<code>1.5*sin(0.8*x)</code>', 'wobble', 'everywhere'],
+  ['<code>-6*exp(-((x-12)/1.5)^2)</code>', 'smooth dive', 'around 12'],
+  ['<code>5*exp(-2*abs(x-20))</code>', 'sharp pop up', 'at 20'],
+  ['<code>4*floor(x/24)</code>', 'step up', 'from 24 on'])}
+<p>Add them one at a time and watch the preview change after each:</p>
+<p>${chip('0.3*x+1.5*sin(0.8*x)')}</p>
+<p>${chip('0.3*x+1.5*sin(0.8*x)-6*exp(-((x-12)/1.5)^2)')}</p>
+<p>${chip('0.3*x+1.5*sin(0.8*x)-6*exp(-((x-12)/1.5)^2)+5*exp(-2*abs(x-20))')}</p>
+<p>${chip('0.3*x+1.5*sin(0.8*x)-6*exp(-((x-12)/1.5)^2)+5*exp(-2*abs(x-20))+4*floor(x/24)')}</p>
+<p>To build your own, write down what should happen at which distance, make one layer per event, and add them one at a time. If a layer makes things worse, delete just that layer.</p>`)}
 
 ${sec('Handy tools', `
 <p><b>Hover the map:</b> a mint dot shows where your current path is at that spot, and the readout under the map gives its height. Use it to read off numbers.</p>
